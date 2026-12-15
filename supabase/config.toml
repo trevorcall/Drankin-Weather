@@ -1,0 +1,16 @@
+# Minimal Supabase CLI stub. Create a real project, then:
+#   supabase link --project-ref <ref>
+#   supabase db push
+
+[project]
+id = "drankin-weather"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15
+
+[auth]
+enabled = true
+enable_anonymous_sign_ins = true

@@ -1,0 +1,406 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BD0B974399E34DCD8BD07EAC /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBACACA0BFCD4FCC99278599 /* AppModel.swift */; };
+		9231A540C7034A8A9EED86CC /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9631C70887B46F094FDC73B /* RootView.swift */; };
+		C15A9132C8B7410EAF0235E3 /* CelebrationOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BC78C6A65624098B7289162 /* CelebrationOverlay.swift */; };
+		8BFC67762C25465183F4FF24 /* CompletionRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 740CF07BCA8E4A18B092051E /* CompletionRing.swift */; };
+		D6A45DFA1D594BD49458E114 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB60C2DA2C342BF9ECA45D7 /* Theme.swift */; };
+		C66199149EE3478DA5F3E76E /* DrankinWeatherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B9F52F53B8B4025AAF04351 /* DrankinWeatherApp.swift */; };
+		E6648F3A34C046C3BA84E5DB /* AdminDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9042944F074B0386A1570F /* AdminDashboardView.swift */; };
+		3209D9EFDF304F308053728E /* ArchiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A9A8AF8E4C4872A280546D /* ArchiveView.swift */; };
+		2F1410E8C5124947B53BFDBF /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6D79263FE048469D5242A3 /* BoardView.swift */; };
+		8B136D6E86D9407D9C4C7079 /* LogContributionSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE53AD0E2C314C59882F2396 /* LogContributionSheet.swift */; };
+		286A60C53B094863A1D8117E /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA2FD7D7F7B54F058E1A3D27 /* ChatView.swift */; };
+		7D002EC9C07041BB88088035 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21DE4DDA030949F19582D73B /* ProfileView.swift */; };
+		1748013021B24B5EAEFF5725 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = E26B0E27FA5444E3BCEED621 /* Models.swift */; };
+		9438ACB5840344FD8F4D8445 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC14819660FD4AE3A0093DE7 /* AuthService.swift */; };
+		192329428BF44DBE9217CD4A /* MockChallengeStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67A7FCC51CC64610854CBBB9 /* MockChallengeStore.swift */; };
+		F39D4BF536F34A2BA69BF536 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE847917E8C14664A8246814 /* NotificationService.swift */; };
+		C2F5E6300E4E42B585DEC8F7 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30CBEFEAF479427E9871D3A1 /* SessionStore.swift */; };
+		9F6957FFCA864694B3A5DEE3 /* SupabaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FA711BC64364D1B92301F92 /* SupabaseClient.swift */; };
+		E626D38E51C849E487DEF0EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3FEFF4ADB634B748ECDC16A /* Assets.xcassets */; };
+		C330601F9B6C49038C87B3FB /* LockScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23BB2901A194FF282901F0A /* LockScheduleService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		DBACACA0BFCD4FCC99278599 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		C9631C70887B46F094FDC73B /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		7BC78C6A65624098B7289162 /* CelebrationOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationOverlay.swift; sourceTree = "<group>"; };
+		740CF07BCA8E4A18B092051E /* CompletionRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionRing.swift; sourceTree = "<group>"; };
+		DDB60C2DA2C342BF9ECA45D7 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		5B9F52F53B8B4025AAF04351 /* DrankinWeatherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrankinWeatherApp.swift; sourceTree = "<group>"; };
+		4B9042944F074B0386A1570F /* AdminDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdminDashboardView.swift; sourceTree = "<group>"; };
+		C6A9A8AF8E4C4872A280546D /* ArchiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveView.swift; sourceTree = "<group>"; };
+		DC6D79263FE048469D5242A3 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
+		FE53AD0E2C314C59882F2396 /* LogContributionSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogContributionSheet.swift; sourceTree = "<group>"; };
+		CA2FD7D7F7B54F058E1A3D27 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		21DE4DDA030949F19582D73B /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		E26B0E27FA5444E3BCEED621 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		AC14819660FD4AE3A0093DE7 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		67A7FCC51CC64610854CBBB9 /* MockChallengeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockChallengeStore.swift; sourceTree = "<group>"; };
+		EE847917E8C14664A8246814 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		30CBEFEAF479427E9871D3A1 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		0FA711BC64364D1B92301F92 /* SupabaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseClient.swift; sourceTree = "<group>"; };
+		F3FEFF4ADB634B748ECDC16A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		697E96DA506446D3AF17A825 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		88C4E8EFED21481B9A8844F9 /* DrankinWeather.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DrankinWeather.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D23BB2901A194FF282901F0A /* LockScheduleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScheduleService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6F51DD90E22844E681033B37 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		B47DAF916F5A4143851922C8 = {
+			isa = PBXGroup;
+			children = (
+				340F8A64667B46F1992B57B2 /* DrankinWeather */,
+				1245BC3D5A24424EAC2DAB30 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		1245BC3D5A24424EAC2DAB30 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				88C4E8EFED21481B9A8844F9 /* DrankinWeather.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		340F8A64667B46F1992B57B2 /* DrankinWeather */ = {
+			isa = PBXGroup;
+			children = (
+				493AA5A294964F7AA29C05AC /* App */,
+				EF09602B8C8A4B61ACCA6854 /* Design */,
+				4020E8C5D1F44E758B5AE7F0 /* Features */,
+				6EAFECE0E351485A8D2E2FDC /* Models */,
+				A11C0000RESOURCES000000001 /* Resources */,
+				317A1E0B24DB41F6A3319267 /* Services */,
+				5B9F52F53B8B4025AAF04351 /* DrankinWeatherApp.swift */,
+			);
+			path = DrankinWeather;
+			sourceTree = "<group>";
+		};
+		A11C0000RESOURCES000000001 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F3FEFF4ADB634B748ECDC16A /* Assets.xcassets */,
+				697E96DA506446D3AF17A825 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		493AA5A294964F7AA29C05AC /* App */ = {
+			isa = PBXGroup;
+			children = (
+				DBACACA0BFCD4FCC99278599 /* AppModel.swift */,
+				C9631C70887B46F094FDC73B /* RootView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		EF09602B8C8A4B61ACCA6854 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				B5C18084784C43CCAAF54D62 /* Components */,
+				DDB60C2DA2C342BF9ECA45D7 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		4020E8C5D1F44E758B5AE7F0 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				B0E02A19301C45528F920127 /* Admin */,
+				D7879EC69AC94AEF8FE5CC13 /* Archive */,
+				8E453A9E1A614D1B85138EC7 /* Board */,
+				A67F5D089EB64DD9A01822B4 /* Chat */,
+				6D24416AB4404A0BA97B9532 /* Profile */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		6EAFECE0E351485A8D2E2FDC /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E26B0E27FA5444E3BCEED621 /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		317A1E0B24DB41F6A3319267 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AC14819660FD4AE3A0093DE7 /* AuthService.swift */,
+				D23BB2901A194FF282901F0A /* LockScheduleService.swift */,
+				67A7FCC51CC64610854CBBB9 /* MockChallengeStore.swift */,
+				EE847917E8C14664A8246814 /* NotificationService.swift */,
+				30CBEFEAF479427E9871D3A1 /* SessionStore.swift */,
+				0FA711BC64364D1B92301F92 /* SupabaseClient.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		B5C18084784C43CCAAF54D62 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				7BC78C6A65624098B7289162 /* CelebrationOverlay.swift */,
+				740CF07BCA8E4A18B092051E /* CompletionRing.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		B0E02A19301C45528F920127 /* Admin */ = {
+			isa = PBXGroup;
+			children = (
+				4B9042944F074B0386A1570F /* AdminDashboardView.swift */,
+			);
+			path = Admin;
+			sourceTree = "<group>";
+		};
+		D7879EC69AC94AEF8FE5CC13 /* Archive */ = {
+			isa = PBXGroup;
+			children = (
+				C6A9A8AF8E4C4872A280546D /* ArchiveView.swift */,
+			);
+			path = Archive;
+			sourceTree = "<group>";
+		};
+		8E453A9E1A614D1B85138EC7 /* Board */ = {
+			isa = PBXGroup;
+			children = (
+				DC6D79263FE048469D5242A3 /* BoardView.swift */,
+				FE53AD0E2C314C59882F2396 /* LogContributionSheet.swift */,
+			);
+			path = Board;
+			sourceTree = "<group>";
+		};
+		A67F5D089EB64DD9A01822B4 /* Chat */ = {
+			isa = PBXGroup;
+			children = (
+				CA2FD7D7F7B54F058E1A3D27 /* ChatView.swift */,
+			);
+			path = Chat;
+			sourceTree = "<group>";
+		};
+		6D24416AB4404A0BA97B9532 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				21DE4DDA030949F19582D73B /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		BCB89BCCAB4B4F44BB6A1672 /* DrankinWeather */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = TARGET_CFG_LIST /* Build configuration list for PBXNativeTarget "DrankinWeather" */;
+			buildPhases = (
+				BAD7E73457BB46AABEC992EB /* Sources */,
+				6F51DD90E22844E681033B37 /* Frameworks */,
+				8CE7B332210A46068518E76A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DrankinWeather;
+			productName = DrankinWeather;
+			productReference = 88C4E8EFED21481B9A8844F9 /* DrankinWeather.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E01CC2E5E12044099EF5AF18 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = PROJECT_CFG_LIST /* Build configuration list for PBXProject "DrankinWeather" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = B47DAF916F5A4143851922C8;
+			productRefGroup = 1245BC3D5A24424EAC2DAB30 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BCB89BCCAB4B4F44BB6A1672 /* DrankinWeather */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8CE7B332210A46068518E76A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E626D38E51C849E487DEF0EF /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BAD7E73457BB46AABEC992EB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BD0B974399E34DCD8BD07EAC /* AppModel.swift in Sources */,
+				9231A540C7034A8A9EED86CC /* RootView.swift in Sources */,
+				C15A9132C8B7410EAF0235E3 /* CelebrationOverlay.swift in Sources */,
+				8BFC67762C25465183F4FF24 /* CompletionRing.swift in Sources */,
+				D6A45DFA1D594BD49458E114 /* Theme.swift in Sources */,
+				C66199149EE3478DA5F3E76E /* DrankinWeatherApp.swift in Sources */,
+				E6648F3A34C046C3BA84E5DB /* AdminDashboardView.swift in Sources */,
+				3209D9EFDF304F308053728E /* ArchiveView.swift in Sources */,
+				2F1410E8C5124947B53BFDBF /* BoardView.swift in Sources */,
+				8B136D6E86D9407D9C4C7079 /* LogContributionSheet.swift in Sources */,
+				286A60C53B094863A1D8117E /* ChatView.swift in Sources */,
+				7D002EC9C07041BB88088035 /* ProfileView.swift in Sources */,
+				1748013021B24B5EAEFF5725 /* Models.swift in Sources */,
+				9438ACB5840344FD8F4D8445 /* AuthService.swift in Sources */,
+				192329428BF44DBE9217CD4A /* MockChallengeStore.swift in Sources */,
+				F39D4BF536F34A2BA69BF536 /* NotificationService.swift in Sources */,
+				C2F5E6300E4E42B585DEC8F7 /* SessionStore.swift in Sources */,
+				9F6957FFCA864694B3A5DEE3 /* SupabaseClient.swift in Sources */,
+				C330601F9B6C49038C87B3FB /* LockScheduleService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		DEBUG_PROJ /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		RELEASE_PROJ /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		DEBUG_TGT /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DrankinWeather/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trevorcall.DrankinWeather;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		RELEASE_TGT /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DrankinWeather/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.trevorcall.DrankinWeather;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		PROJECT_CFG_LIST /* Build configuration list for PBXProject "DrankinWeather" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEBUG_PROJ /* Debug */,
+				RELEASE_PROJ /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		TARGET_CFG_LIST /* Build configuration list for PBXNativeTarget "DrankinWeather" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DEBUG_TGT /* Debug */,
+				RELEASE_TGT /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E01CC2E5E12044099EF5AF18 /* Project object */;
+}
