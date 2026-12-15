@@ -80,8 +80,25 @@ struct ChatMessage: Identifiable, Codable, Equatable {
     var id: UUID
     var challengeId: UUID
     var userId: UUID
+    var title: String?
     var body: String
     var createdAt: Date
+    var likeCount: Int = 0
+    var commentCount: Int = 0
+    var viewCount: Int = 0
+
+    var displayTitle: String {
+        if let title, !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return title
+        }
+        let trimmed = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let period = trimmed.firstIndex(of: ".") {
+            let head = String(trimmed[..<period])
+            if head.count >= 8 { return head }
+        }
+        if trimmed.count <= 42 { return trimmed }
+        return String(trimmed.prefix(42)).trimmingCharacters(in: .whitespacesAndNewlines) + "…"
+    }
 }
 
 struct GoalProgress: Identifiable, Equatable {

@@ -38,7 +38,7 @@ protocol ChallengeRepository: AnyObject {
     func lockChallenge()
     func markLive()
     func markCompleteIfNeeded() -> Bool
-    func sendMessage(userId: UUID, body: String)
+    func sendMessage(userId: UUID, title: String, body: String)
     func upsertGoal(_ goal: ChallengeGoal)
     func removeGoal(id: UUID)
     func updateChallengeTitle(_ title: String)

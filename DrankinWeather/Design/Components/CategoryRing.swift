@@ -4,6 +4,7 @@ struct CategoryRing: View {
     let progress: GoalProgress
     var size: CGFloat = 72
     var lineWidth: CGFloat = 8
+    var showsLabels: Bool = true
 
     private var color: Color { DWTheme.ringColor(hue: progress.goal.ringHue) }
 
@@ -22,16 +23,19 @@ struct CategoryRing: View {
             }
             .frame(width: size, height: size)
 
-            Text(progress.goal.name)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(DWTheme.ink)
-                .lineLimit(1)
-            Text(caption)
-                .font(.caption2)
-                .foregroundStyle(DWTheme.muted)
-                .lineLimit(1)
+            if showsLabels {
+                Text(progress.goal.name)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(DWTheme.ink)
+                    .lineLimit(1)
+                Text(caption)
+                    .font(.caption2)
+                    .foregroundStyle(DWTheme.muted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
         }
-        .frame(width: 88)
+        .frame(minWidth: showsLabels ? size + 16 : size)
     }
 
     private var caption: String {

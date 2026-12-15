@@ -8,36 +8,29 @@ struct ArchiveView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 12) {
                     ForEach(app.store.archived) { item in
-                        GlassCard {
-                            VStack(alignment: .leading, spacing: 10) {
-                                HStack {
-                                    Text(item.challenge.title)
-                                        .font(.headline.weight(.bold))
-                                        .foregroundStyle(DWTheme.ink)
-                                    Spacer()
-                                    Image(systemName: "chevron.right")
-                                        .font(.caption.weight(.bold))
-                                        .foregroundStyle(DWTheme.faint)
-                                }
-                                Text("You put in \(Int(item.yourContribution)) units")
-                                    .font(.subheadline)
-                                    .foregroundStyle(DWTheme.muted)
-
-                                ForEach(item.goals) { goal in
+                        NavigationLink {
+                            ArchiveDetailView(item: item)
+                        } label: {
+                            GlassCard {
+                                VStack(alignment: .leading, spacing: 10) {
                                     HStack {
-                                        Image(systemName: goal.goal.symbolName)
-                                            .foregroundStyle(DWTheme.ringColor(hue: goal.goal.ringHue))
-                                        Text(goal.goal.name)
+                                        Text(item.challenge.title)
+                                            .font(.headline.weight(.bold))
                                             .foregroundStyle(DWTheme.ink)
+                                            .multilineTextAlignment(.leading)
                                         Spacer()
-                                        Text(goal.isClosed ? "Closed" : "\(Int(goal.fraction * 100))%")
-                                            .font(.caption.weight(.semibold))
-                                            .foregroundStyle(goal.isClosed ? DWTheme.pine : DWTheme.muted)
+                                        Image(systemName: "chevron.right")
+                                            .font(.caption.weight(.bold))
+                                            .foregroundStyle(DWTheme.faint)
                                     }
-                                    .font(.subheadline)
+                                    Text("You put in \(Int(item.yourContribution)) units · \(item.goals.filter(\.isClosed).count)/\(item.goals.count) rings closed")
+                                        .font(.subheadline)
+                                        .foregroundStyle(DWTheme.muted)
+                                        .multilineTextAlignment(.leading)
                                 }
                             }
                         }
+                        .buttonStyle(.plain)
                     }
                 }
                 .padding(20)

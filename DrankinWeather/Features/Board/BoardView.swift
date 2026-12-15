@@ -5,6 +5,7 @@ struct BoardView: View {
     var onLog: (ChallengeGoal) -> Void
 
     @State private var showCategories = false
+    @State private var pendingLogGoal: ChallengeGoal?
 
     private var store: MockChallengeStore { app.store }
     private var progress: [GoalProgress] { store.allProgress() }
@@ -31,13 +32,25 @@ struct BoardView: View {
             }
             .background(DWTheme.boardBackground)
             .toolbar(.hidden, for: .navigationBar)
-            .sheet(isPresented: $showCategories) {
+            .sheet(isPresented: $showCategories, onDismiss: presentPendingLog) {
                 CategoryBreakdownView { goal in
-                    onLog(goal)
+                    pendingLogGoal = goal
+                    showCategories = false
                 }
-                .presentationDetents([.medium, .large])
+                .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
+                .preferredColorScheme(.dark)
             }
+        }
+    }
+
+    private func presentPendingLog() {
+        guard let pendingLogGoal else { return }
+        let goal = pendingLogGoal
+        self.pendingLogGoal = nil
+        // Defer so the categories sheet fully tears down before the log sheet presents.
+        DispatchQueue.main.async {
+            onLog(goal)
         }
     }
 
@@ -166,7 +179,7 @@ struct BoardView: View {
                 Button {
                     showCategories = true
                 } label: {
-                    labelPill("Log what you did")
+                    labelPill("Log reps")
                 }
             }
         }

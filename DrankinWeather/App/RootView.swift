@@ -2,7 +2,6 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var app
-    @State private var showLogSheet = false
     @State private var logGoal: ChallengeGoal?
 
     var body: some View {
@@ -13,7 +12,6 @@ struct RootView: View {
                 BoardView(
                     onLog: { goal in
                         logGoal = goal
-                        showLogSheet = true
                     }
                 )
                 .tabItem { Label("Board", systemImage: "circle.circle") }
@@ -60,11 +58,8 @@ struct RootView: View {
                 .zIndex(3)
             }
         }
-        .sheet(isPresented: $showLogSheet) {
-            if let goal = logGoal {
-                LogContributionSheet(goal: goal)
-                    .preferredColorScheme(.dark)
-            }
+        .sheet(item: $logGoal) { goal in
+            LogContributionSheet(goal: goal)
         }
         .task {
             LockScheduleService(timezoneIdentifier: app.store.challenge.timezone)

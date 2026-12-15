@@ -122,10 +122,50 @@ final class MockChallengeStore: ChallengeRepository {
         ]
 
         messages = [
-            ChatMessage(id: UUID(), challengeId: challengeId, userId: alex, body: "Hit the park at 9 — bring a mat for planks.", createdAt: now.addingTimeInterval(-5000)),
-            ChatMessage(id: UUID(), challengeId: challengeId, userId: sam, body: "Push-up ring is almost cooked. Who’s finishing it?", createdAt: now.addingTimeInterval(-3200)),
-            ChatMessage(id: UUID(), challengeId: challengeId, userId: adminId, body: "Beers after the last ring. Rules are rules.", createdAt: now.addingTimeInterval(-1500)),
-            ChatMessage(id: UUID(), challengeId: challengeId, userId: jordan, body: "Anonymous energy today. Just logging reps.", createdAt: now.addingTimeInterval(-800))
+            ChatMessage(
+                id: UUID(),
+                challengeId: challengeId,
+                userId: alex,
+                title: "Park meetup at 9",
+                body: "Hit the park at 9 — bring a mat for planks. Anyone joining for the morning block before work?",
+                createdAt: now.addingTimeInterval(-5000),
+                likeCount: 4,
+                commentCount: 2,
+                viewCount: 38
+            ),
+            ChatMessage(
+                id: UUID(),
+                challengeId: challengeId,
+                userId: sam,
+                title: "Push-up ring almost cooked",
+                body: "We’re a few dozen short. Who’s finishing the push-up ring tonight so we can lock beers?",
+                createdAt: now.addingTimeInterval(-3200),
+                likeCount: 7,
+                commentCount: 5,
+                viewCount: 61
+            ),
+            ChatMessage(
+                id: UUID(),
+                challengeId: challengeId,
+                userId: adminId,
+                title: "Beers after the last ring",
+                body: "Rules are rules. Last ring closes → crew drinks. Keep logging clean numbers.",
+                createdAt: now.addingTimeInterval(-1500),
+                likeCount: 11,
+                commentCount: 3,
+                viewCount: 94
+            ),
+            ChatMessage(
+                id: UUID(),
+                challengeId: challengeId,
+                userId: jordan,
+                title: "Quiet grind check-in",
+                body: "Anonymous energy today. Just logging reps and staying out of the group chat drama.",
+                createdAt: now.addingTimeInterval(-800),
+                likeCount: 2,
+                commentCount: 0,
+                viewCount: 19
+            )
         ]
 
         profilesById = [
@@ -146,23 +186,53 @@ final class MockChallengeStore: ChallengeRepository {
             createdBy: adminId,
             inviteCode: "OLDWEEK"
         )
-        let pastGoal = ChallengeGoal(
-            id: UUID(),
-            challengeId: pastId,
-            name: "Ski runs",
-            unit: "runs",
-            perPersonTarget: 3,
-            lockedTarget: 12,
-            requiresAge21: false,
-            sortOrder: 0,
-            symbolName: "mountain.2.fill",
-            ringHue: 0.58
-        )
+        let pastGoals = [
+            ChallengeGoal(
+                id: UUID(),
+                challengeId: pastId,
+                name: "Ski runs",
+                unit: "runs",
+                perPersonTarget: 3,
+                lockedTarget: 12,
+                requiresAge21: false,
+                sortOrder: 0,
+                symbolName: "mountain.2.fill",
+                ringHue: 0.58
+            ),
+            ChallengeGoal(
+                id: UUID(),
+                challengeId: pastId,
+                name: "Push-ups",
+                unit: "reps",
+                perPersonTarget: 50,
+                lockedTarget: 200,
+                requiresAge21: false,
+                sortOrder: 1,
+                symbolName: "figure.strengthtraining.traditional",
+                ringHue: 0.08
+            ),
+            ChallengeGoal(
+                id: UUID(),
+                challengeId: pastId,
+                name: "Beers",
+                unit: "beers",
+                perPersonTarget: 2,
+                lockedTarget: 8,
+                requiresAge21: true,
+                sortOrder: 2,
+                symbolName: "mug.fill",
+                ringHue: 0.12
+            )
+        ]
         archived = [
             ArchivedChallenge(
                 challenge: past,
-                goals: [GoalProgress(goal: pastGoal, currentTotal: 12, target: 12)],
-                yourContribution: 4
+                goals: [
+                    GoalProgress(goal: pastGoals[0], currentTotal: 12, target: 12),
+                    GoalProgress(goal: pastGoals[1], currentTotal: 200, target: 200),
+                    GoalProgress(goal: pastGoals[2], currentTotal: 6, target: 8)
+                ],
+                yourContribution: 54
             )
         ]
     }
@@ -257,17 +327,23 @@ final class MockChallengeStore: ChallengeRepository {
         return false
     }
 
-    func sendMessage(userId: UUID, body: String) {
-        let trimmed = body.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return }
-        messages.append(
+    func sendMessage(userId: UUID, title: String, body: String) {
+        let trimmedBody = body.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedBody.isEmpty else { return }
+        let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        messages.insert(
             ChatMessage(
                 id: UUID(),
                 challengeId: challenge.id,
                 userId: userId,
-                body: trimmed,
-                createdAt: Date()
-            )
+                title: trimmedTitle.isEmpty ? nil : trimmedTitle,
+                body: trimmedBody,
+                createdAt: Date(),
+                likeCount: 0,
+                commentCount: 0,
+                viewCount: 1
+            ),
+            at: 0
         )
     }
 

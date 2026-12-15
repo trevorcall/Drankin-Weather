@@ -9,46 +9,27 @@ struct CategoryBreakdownView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(alignment: .leading, spacing: 0) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(alignment: .top, spacing: 14) {
-                        ForEach(progress) { item in
-                            Button {
-                                onSelect(item.goal)
-                                dismiss()
-                            } label: {
-                                CategoryRing(progress: item)
-                                    .padding(12)
-                                    .background {
-                                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                            .fill(DWTheme.glass)
-                                    }
-                                    .overlay {
-                                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                            .strokeBorder(DWTheme.glassStroke, lineWidth: 1)
-                                    }
-                            }
-                            .buttonStyle(.plain)
-                            .disabled(!canLog(item.goal))
-                            .opacity(canLog(item.goal) || item.isClosed ? 1 : 0.55)
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.vertical, 12)
-                }
-
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Tap a category to log")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(DWTheme.ink)
-                    Text("Closed rings stay on the board as proof. Open ones are waiting on the crew.")
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 12) {
+                    Text("Tap a category to log reps. Closed rings stay as proof.")
                         .font(.footnote)
                         .foregroundStyle(DWTheme.muted)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(20)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.bottom, 4)
 
-                Spacer(minLength: 0)
+                    ForEach(progress) { item in
+                        Button {
+                            onSelect(item.goal)
+                        } label: {
+                            categoryRow(item)
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!canLog(item.goal) && !item.isClosed)
+                        .opacity(canLog(item.goal) || item.isClosed ? 1 : 0.5)
+                    }
+                }
+                .padding(20)
+                .padding(.bottom, 24)
             }
             .background(DWTheme.boardBackground)
             .navigationTitle("Categories")
@@ -62,6 +43,56 @@ struct CategoryBreakdownView: View {
             .toolbarBackground(DWTheme.bgElevated, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
         }
+        .preferredColorScheme(.dark)
+    }
+
+    private func categoryRow(_ item: GoalProgress) -> some View {
+        HStack(spacing: 14) {
+            CategoryRing(progress: item, size: 56, lineWidth: 7, showsLabels: false)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.goal.name)
+                    .font(.headline.weight(.semibold))
+                    .foregroundStyle(DWTheme.ink)
+                Text(detail(for: item))
+                    .font(.subheadline)
+                    .foregroundStyle(DWTheme.muted)
+            }
+
+            Spacer(minLength: 8)
+
+            if item.isClosed {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundStyle(DWTheme.pine)
+            } else if canLog(item.goal) {
+                Image(systemName: "plus.circle.fill")
+                    .foregroundStyle(DWTheme.ember)
+            } else {
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(DWTheme.faint)
+            }
+        }
+        .padding(14)
+        .background {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(DWTheme.glass)
+        }
+        .overlay {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(DWTheme.glassStroke, lineWidth: 1)
+        }
+    }
+
+    private func detail(for item: GoalProgress) -> String {
+        let current = Int(item.currentTotal)
+        let target = Int(item.target)
+        if item.isClosed {
+            return "Closed · \(current)/\(target) \(item.goal.unit)"
+        }
+        if item.currentTotal <= 0 {
+            return "Not started · target \(target) \(item.goal.unit)"
+        }
+        return "\(current)/\(target) \(item.goal.unit) · \(Int(item.remaining)) left"
     }
 
     private func canLog(_ goal: ChallengeGoal) -> Bool {

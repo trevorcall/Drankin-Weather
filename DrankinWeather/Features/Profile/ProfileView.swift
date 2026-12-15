@@ -2,8 +2,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @Environment(AppModel.self) private var app
-    @State private var usernameDraft = ""
-    @State private var ageDraft = ""
+    @State private var showEditProfile = false
     @State private var editingContribution: Contribution?
 
     var body: some View {
@@ -22,9 +21,20 @@ struct ProfileView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbarBackground(DWTheme.bg, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
-            .onAppear {
-                usernameDraft = app.session.profile.displayName ?? ""
-                ageDraft = String(app.session.profile.age)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        showEditProfile = true
+                    } label: {
+                        Image(systemName: "pencil")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(DWTheme.cyan)
+                    }
+                    .accessibilityLabel("Edit profile")
+                }
+            }
+            .sheet(isPresented: $showEditProfile) {
+                EditProfileSheet()
             }
             .sheet(item: $editingContribution) { entry in
                 EditContributionSheet(contribution: entry)
@@ -34,66 +44,35 @@ struct ProfileView: View {
 
     private var identityCard: some View {
         GlassCard {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 14) {
-                    Circle()
-                        .fill(
-                            LinearGradient(
-                                colors: [DWTheme.ember, DWTheme.gold],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
+            HStack(spacing: 14) {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [DWTheme.ember, DWTheme.gold],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
                         )
-                        .frame(width: 64, height: 64)
-                        .overlay {
-                            Text(String(app.session.profile.resolvedName.prefix(1)).uppercased())
-                                .font(.title.weight(.bold))
-                                .foregroundStyle(.white)
-                        }
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(app.session.profile.resolvedName)
-                            .font(.title2.weight(.bold))
-                            .foregroundStyle(DWTheme.ink)
-                        Text(app.session.profile.canLogAlcohol
-                             ? "Alcohol goals unlocked"
-                             : "Under 21 — beers stay locked")
-                            .font(.caption)
-                            .foregroundStyle(DWTheme.muted)
-                    }
-                }
-
-                VStack(alignment: .leading, spacing: 10) {
-                    TextField(
-                        app.session.profile.isAnonymous ? "Claim a username" : "Username",
-                        text: $usernameDraft
                     )
-                    .textFieldStyle(.plain)
-                    .padding(12)
-                    .background(DWTheme.bgElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .foregroundStyle(DWTheme.ink)
-
-                    Button(app.session.profile.isAnonymous ? "Upgrade from Anonymous" : "Update username") {
-                        app.session.setDisplayName(usernameDraft)
+                    .frame(width: 64, height: 64)
+                    .overlay {
+                        Text(String(app.session.profile.resolvedName.prefix(1)).uppercased())
+                            .font(.title.weight(.bold))
+                            .foregroundStyle(.white)
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(DWTheme.cyan)
-
-                    HStack {
-                        Text("Age")
-                            .foregroundStyle(DWTheme.muted)
-                        Spacer()
-                        TextField("Age", text: $ageDraft)
-                            .keyboardType(.numberPad)
-                            .multilineTextAlignment(.trailing)
-                            .frame(width: 64)
-                            .foregroundStyle(DWTheme.ink)
-                    }
-                    Button("Save age") {
-                        if let age = Int(ageDraft) { app.session.setAge(age) }
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(DWTheme.cyan)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(app.session.profile.resolvedName)
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(DWTheme.ink)
+                    Text(app.session.profile.canLogAlcohol
+                         ? "Alcohol goals unlocked"
+                         : "Under 21 — beers stay locked")
+                        .font(.caption)
+                        .foregroundStyle(DWTheme.muted)
+                    Text("Age \(app.session.profile.age)")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(DWTheme.faint)
                 }
+                Spacer(minLength: 0)
             }
         }
     }
@@ -168,6 +147,74 @@ struct ProfileView: View {
     }
 }
 
+private struct EditProfileSheet: View {
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+    @State private var usernameDraft = ""
+    @State private var ageDraft = ""
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("USERNAME")
+                        .font(.caption2.weight(.bold))
+                        .tracking(0.7)
+                        .foregroundStyle(DWTheme.muted)
+                    TextField(
+                        app.session.profile.isAnonymous ? "Claim a username" : "Username",
+                        text: $usernameDraft
+                    )
+                    .textFieldStyle(.plain)
+                    .padding(14)
+                    .background(DWTheme.bgElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .foregroundStyle(DWTheme.ink)
+                }
+
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("AGE")
+                        .font(.caption2.weight(.bold))
+                        .tracking(0.7)
+                        .foregroundStyle(DWTheme.muted)
+                    TextField("Age", text: $ageDraft)
+                        .keyboardType(.numberPad)
+                        .padding(14)
+                        .background(DWTheme.bgElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .foregroundStyle(DWTheme.ink)
+                }
+
+                Spacer()
+            }
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(DWTheme.bg.ignoresSafeArea())
+            .navigationTitle("Edit profile")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        app.session.setDisplayName(usernameDraft)
+                        if let age = Int(ageDraft) { app.session.setAge(age) }
+                        dismiss()
+                    }
+                    .fontWeight(.semibold)
+                }
+            }
+            .toolbarBackground(DWTheme.bgElevated, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            .onAppear {
+                usernameDraft = app.session.profile.displayName ?? ""
+                ageDraft = String(app.session.profile.age)
+            }
+        }
+        .preferredColorScheme(.dark)
+        .presentationDetents([.medium])
+    }
+}
+
 private struct EditContributionSheet: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
@@ -177,16 +224,27 @@ private struct EditContributionSheet: View {
 
     var body: some View {
         NavigationStack {
-            Form {
+            VStack(alignment: .leading, spacing: 16) {
+                Text("AMOUNT")
+                    .font(.caption2.weight(.bold))
+                    .tracking(0.7)
+                    .foregroundStyle(DWTheme.muted)
                 TextField("Amount", text: $amountText)
                     .keyboardType(.decimalPad)
+                    .font(.system(size: 36, weight: .bold, design: .rounded))
+                    .foregroundStyle(DWTheme.ink)
+                    .padding(14)
+                    .background(DWTheme.bgElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                 if let errorText {
                     Text(errorText).foregroundStyle(DWTheme.ember)
                 }
+                Spacer()
             }
-            .scrollContentBackground(.hidden)
-            .background(DWTheme.bg)
+            .padding(20)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .background(DWTheme.bg.ignoresSafeArea())
             .navigationTitle("Edit log")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
@@ -210,6 +268,8 @@ private struct EditContributionSheet: View {
                     }
                 }
             }
+            .toolbarBackground(DWTheme.bgElevated, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .onAppear { amountText = String(Int(contribution.amount)) }
         }
         .preferredColorScheme(.dark)

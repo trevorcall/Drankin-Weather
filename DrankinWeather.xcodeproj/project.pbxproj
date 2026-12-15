@@ -30,6 +30,7 @@
 		F79EBC84DB9540E8A127FF13 /* HeroCrewRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28EBC571A1A4EDBBB7583E7 /* HeroCrewRing.swift */; };
 		C060740BAA0E4100A53E0C6B /* CategoryRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */; };
 		37CBA1771505432B8BD628DA /* CategoryBreakdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3E62F82F3A4AEBBC86D12D /* CategoryBreakdownView.swift */; };
+		C11EFF74854349B5A43F5A49 /* ArchiveDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D25BA70B699C47588CDF485F /* ArchiveDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -58,6 +59,7 @@
 		F28EBC571A1A4EDBBB7583E7 /* HeroCrewRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCrewRing.swift; sourceTree = "<group>"; };
 		9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryRing.swift; sourceTree = "<group>"; };
 		5C3E62F82F3A4AEBBC86D12D /* CategoryBreakdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryBreakdownView.swift; sourceTree = "<group>"; };
+		D25BA70B699C47588CDF485F /* ArchiveDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -183,6 +185,7 @@
 		D7879EC69AC94AEF8FE5CC13 /* Archive */ = {
 			isa = PBXGroup;
 			children = (
+				D25BA70B699C47588CDF485F /* ArchiveDetailView.swift */,
 				C6A9A8AF8E4C4872A280546D /* ArchiveView.swift */,
 			);
 			path = Archive;
@@ -302,6 +305,7 @@
 				C2F5E6300E4E42B585DEC8F7 /* SessionStore.swift in Sources */,
 				9F6957FFCA864694B3A5DEE3 /* SupabaseClient.swift in Sources */,
 				C330601F9B6C49038C87B3FB /* LockScheduleService.swift in Sources */,
+				C11EFF74854349B5A43F5A49 /* ArchiveDetailView.swift in Sources */,
 				37CBA1771505432B8BD628DA /* CategoryBreakdownView.swift in Sources */,
 				C060740BAA0E4100A53E0C6B /* CategoryRing.swift in Sources */,
 				F79EBC84DB9540E8A127FF13 /* HeroCrewRing.swift in Sources */,
