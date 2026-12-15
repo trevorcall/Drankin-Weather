@@ -102,4 +102,6 @@ struct ArchivedChallenge: Identifiable, Equatable {
     var challenge: Challenge
     var goals: [GoalProgress]
     var yourContribution: Double
+
+    var id: UUID { challenge.id }
 }
