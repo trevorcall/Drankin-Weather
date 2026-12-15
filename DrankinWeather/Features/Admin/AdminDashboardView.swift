@@ -42,9 +42,9 @@ struct AdminDashboardView: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(DWTheme.cyan)
 
-                adminRow("Status", app.store.challenge.status.label, .cyan)
-                adminRow("Opt-ins", "\(app.store.optInCount)", .gold)
-                adminRow("Invite", app.store.challenge.inviteCode, .ember)
+                adminRow("Status", app.store.challenge.status.label, DWTheme.cyan)
+                adminRow("Opt-ins", "\(app.store.optInCount)", DWTheme.gold)
+                adminRow("Invite", app.store.challenge.inviteCode, DWTheme.ember)
             }
         }
     }
@@ -53,17 +53,17 @@ struct AdminDashboardView: View {
         GlassCard {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("Lifecycle")
-                lifecycleButton("Publish recruiting (Thu)", .cyan) {
+                lifecycleButton("Publish recruiting (Thu)", DWTheme.cyan) {
                     app.store.publishRecruiting()
                     app.notifications.notifyOptInAsk(title: app.store.challenge.title)
                     app.showBanner("Recruiting is open")
                 }
-                lifecycleButton("Lock now (Fri night)", .gold) {
+                lifecycleButton("Lock now (Fri night)", DWTheme.gold) {
                     app.store.lockChallenge()
                     app.notifications.notifyChallengeLocked(title: app.store.challenge.title)
                     app.showBanner("Targets locked")
                 }
-                lifecycleButton("Mark live (Saturday)", .ember) {
+                lifecycleButton("Mark live (Saturday)", DWTheme.ember) {
                     app.store.markLive()
                     app.showBanner("Board is live")
                 }
