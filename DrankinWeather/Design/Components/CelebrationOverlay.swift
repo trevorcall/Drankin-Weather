@@ -20,7 +20,7 @@ struct CelebrationOverlay: View {
                 Image(systemName: icon)
                     .font(.system(size: 54, weight: .bold))
                     .foregroundStyle(DWTheme.sun)
-                    .symbolEffect(.bounce, value: opacity)
+                    .scaleEffect(opacity == 0 ? 0.8 : 1.0)
 
                 Text(event.title)
                     .font(.largeTitle.bold())

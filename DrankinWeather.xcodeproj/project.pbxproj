@@ -88,14 +88,14 @@
 				EF09602B8C8A4B61ACCA6854 /* Design */,
 				4020E8C5D1F44E758B5AE7F0 /* Features */,
 				6EAFECE0E351485A8D2E2FDC /* Models */,
-				A11C0000RESOURCES000000001 /* Resources */,
+				A11C0000BEEF0000C0FFEE01 /* Resources */,
 				317A1E0B24DB41F6A3319267 /* Services */,
 				5B9F52F53B8B4025AAF04351 /* DrankinWeatherApp.swift */,
 			);
 			path = DrankinWeather;
 			sourceTree = "<group>";
 		};
-		A11C0000RESOURCES000000001 /* Resources */ = {
+		A11C0000BEEF0000C0FFEE01 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
 				F3FEFF4ADB634B748ECDC16A /* Assets.xcassets */,
@@ -210,7 +210,7 @@
 /* Begin PBXNativeTarget section */
 		BCB89BCCAB4B4F44BB6A1672 /* DrankinWeather */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = TARGET_CFG_LIST /* Build configuration list for PBXNativeTarget "DrankinWeather" */;
+			buildConfigurationList = 77466E39AEE84C328BB8BF5F /* Build configuration list for PBXNativeTarget "DrankinWeather" */;
 			buildPhases = (
 				BAD7E73457BB46AABEC992EB /* Sources */,
 				6F51DD90E22844E681033B37 /* Frameworks */,
@@ -235,7 +235,7 @@
 				LastSwiftUpdateCheck = 1600;
 				LastUpgradeCheck = 1600;
 			};
-			buildConfigurationList = PROJECT_CFG_LIST /* Build configuration list for PBXProject "DrankinWeather" */;
+			buildConfigurationList = A23546810AFE448F9789F928 /* Build configuration list for PBXProject "DrankinWeather" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -294,7 +294,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		DEBUG_PROJ /* Debug */ = {
+		84A10F5025144DF09633ED81 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -312,7 +312,7 @@
 			};
 			name = Debug;
 		};
-		RELEASE_PROJ /* Release */ = {
+		6A31660A0B434257B139A328 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -327,12 +327,13 @@
 			};
 			name = Release;
 		};
-		DEBUG_TGT /* Debug */ = {
+		7D6BE6CCF5F5466F911AC36C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
@@ -353,12 +354,13 @@
 			};
 			name = Debug;
 		};
-		RELEASE_TGT /* Release */ = {
+		8A09FA3A512945D884F37A10 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_PREVIEWS = YES;
@@ -382,20 +384,20 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		PROJECT_CFG_LIST /* Build configuration list for PBXProject "DrankinWeather" */ = {
+		A23546810AFE448F9789F928 /* Build configuration list for PBXProject "DrankinWeather" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DEBUG_PROJ /* Debug */,
-				RELEASE_PROJ /* Release */,
+				84A10F5025144DF09633ED81 /* Debug */,
+				6A31660A0B434257B139A328 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		TARGET_CFG_LIST /* Build configuration list for PBXNativeTarget "DrankinWeather" */ = {
+		77466E39AEE84C328BB8BF5F /* Build configuration list for PBXNativeTarget "DrankinWeather" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				DEBUG_TGT /* Debug */,
-				RELEASE_TGT /* Release */,
+				7D6BE6CCF5F5466F911AC36C /* Debug */,
+				8A09FA3A512945D884F37A10 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

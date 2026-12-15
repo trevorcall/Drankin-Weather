@@ -48,7 +48,7 @@ enum AppTab: Hashable {
 }
 
 struct CelebrationEvent: Identifiable, Equatable {
-    let id = UUID()
+    let id: UUID
     let kind: Kind
     let title: String
     let subtitle: String
@@ -56,5 +56,12 @@ struct CelebrationEvent: Identifiable, Equatable {
     enum Kind: Equatable {
         case ring(goalName: String)
         case allClear
+    }
+
+    init(kind: Kind, title: String, subtitle: String) {
+        self.id = UUID()
+        self.kind = kind
+        self.title = title
+        self.subtitle = subtitle
     }
 }
