@@ -17,7 +17,8 @@ struct BoardView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 20) {
                         topBar
-                        hero
+                        heroRing
+                        viewCategoriesLink
                         metricsRow
                         livePulse
                     }
@@ -75,24 +76,35 @@ struct BoardView: View {
         }
     }
 
-    private var hero: some View {
+    private var heroRing: some View {
         Button {
             showCategories = true
         } label: {
-            VStack(spacing: 14) {
-                HeroCrewRing(progressList: progress)
-                HStack(spacing: 6) {
-                    Text("View categories")
-                        .font(.subheadline.weight(.semibold))
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
-                }
-                .foregroundStyle(DWTheme.cyan)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 8)
+            HeroCrewRing(progressList: progress)
+                .frame(maxWidth: .infinity)
+                .padding(.top, 8)
         }
         .buttonStyle(.plain)
+    }
+
+    /// Kept as its own row so vertical space above/below matches (centered between ring and metrics).
+    private var viewCategoriesLink: some View {
+        Button {
+            showCategories = true
+        } label: {
+            HStack(spacing: 6) {
+                Text("View categories")
+                    .font(.subheadline.weight(.semibold))
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+            }
+            .foregroundStyle(DWTheme.cyan)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 4)
+        }
+        .buttonStyle(.plain)
+        .padding(.top, 4)
+        .padding(.bottom, 4)
     }
 
     private var metricsRow: some View {
@@ -193,48 +205,18 @@ struct BoardView: View {
                 .font(.caption.weight(.bold))
         }
         .foregroundStyle(.white)
-        .shadow(color: .black.opacity(0.35), radius: 0, y: 1)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
         .background {
-            ZStack {
-                // Depth drop under the pill
-                Capsule()
-                    .fill(Color(red: 0.45, green: 0.12, blue: 0.05))
-                    .offset(y: 4)
-                    .blur(radius: 0.5)
-
-                // Body: top-lit vertical gradient for a raised face
-                Capsule()
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                Color(red: 1.0, green: 0.58, blue: 0.40),
-                                DWTheme.ember,
-                                Color(red: 0.72, green: 0.22, blue: 0.10)
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
+            Capsule()
+                .fill(
+                    LinearGradient(
+                        colors: [DWTheme.ember, DWTheme.ember.opacity(0.75)],
+                        startPoint: .leading,
+                        endPoint: .trailing
                     )
-
-                // Specular rim along the top edge
-                Capsule()
-                    .strokeBorder(
-                        LinearGradient(
-                            colors: [
-                                Color.white.opacity(0.55),
-                                Color.white.opacity(0.08),
-                                Color.black.opacity(0.25)
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        ),
-                        lineWidth: 1.2
-                    )
-            }
-            .shadow(color: Color.black.opacity(0.45), radius: 10, y: 8)
-            .shadow(color: DWTheme.ember.opacity(0.55), radius: 16, y: 6)
+                )
+                .shadow(color: DWTheme.ember.opacity(0.45), radius: 18, y: 6)
         }
     }
 
