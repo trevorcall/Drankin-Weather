@@ -3,28 +3,34 @@ import SwiftUI
 struct ChatView: View {
     @Environment(AppModel.self) private var app
     @State private var showComposer = false
-    @State private var draftTitle = ""
     @State private var draftBody = ""
 
     private var posts: [ChatMessage] {
         app.store.messages.sorted(by: { $0.createdAt > $1.createdAt })
     }
 
+    /// Tick every second while any post is under a minute old; otherwise once a minute.
+    private var timelineCadence: TimeInterval {
+        guard let newest = posts.map(\.createdAt).max() else { return 60 }
+        return Date().timeIntervalSince(newest) < 60 ? 1 : 60
+    }
+
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
-                ScrollView(showsIndicators: false) {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(posts) { message in
-                            discussionPost(message)
-                            Divider().overlay(DWTheme.glassStroke)
+                TimelineView(.periodic(from: .now, by: timelineCadence)) { context in
+                    ScrollView(showsIndicators: false) {
+                        LazyVStack(alignment: .leading, spacing: 0) {
+                            ForEach(posts) { message in
+                                discussionPost(message, now: context.date)
+                                Divider().overlay(DWTheme.glassStroke)
+                            }
                         }
+                        .padding(.bottom, 96)
                     }
-                    .padding(.bottom, 96)
                 }
 
                 Button {
-                    draftTitle = ""
                     draftBody = ""
                     showComposer = true
                 } label: {
@@ -49,7 +55,7 @@ struct ChatView: View {
         }
     }
 
-    private func discussionPost(_ message: ChatMessage) -> some View {
+    private func discussionPost(_ message: ChatMessage, now: Date) -> some View {
         let name = app.store.displayName(for: message.userId)
         let mine = message.userId == app.session.profile.id
 
@@ -70,9 +76,10 @@ struct ChatView: View {
                         .foregroundStyle(DWTheme.ink)
                     Text("·")
                         .foregroundStyle(DWTheme.faint)
-                    Text(message.createdAt, style: .relative)
+                    Text(Self.relativeAge(from: message.createdAt, to: now))
                         .font(.caption)
                         .foregroundStyle(DWTheme.muted)
+                        .monospacedDigit()
                 }
 
                 Spacer()
@@ -82,14 +89,10 @@ struct ChatView: View {
                     .foregroundStyle(DWTheme.faint)
             }
 
-            Text(message.displayTitle)
-                .font(.headline.weight(.bold))
-                .foregroundStyle(DWTheme.ink)
-
             Text(message.body)
                 .font(.body)
                 .foregroundStyle(DWTheme.ink.opacity(0.92))
-                .lineLimit(4)
+                .lineLimit(6)
 
             HStack(spacing: 18) {
                 labelStat(system: "bubble.right", value: message.commentCount)
@@ -116,18 +119,12 @@ struct ChatView: View {
     private var composerSheet: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: 16) {
-                TextField("Title", text: $draftTitle)
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(DWTheme.ink)
-                    .padding(14)
-                    .background(DWTheme.bgElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-
                 TextField("What’s on your mind?", text: $draftBody, axis: .vertical)
                     .font(.body)
                     .foregroundStyle(DWTheme.ink)
                     .lineLimit(5...12)
                     .padding(14)
-                    .frame(minHeight: 140, alignment: .topLeading)
+                    .frame(minHeight: 160, alignment: .topLeading)
                     .background(DWTheme.bgElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
                 Spacer()
@@ -144,7 +141,7 @@ struct ChatView: View {
                     Button("Post") {
                         app.store.sendMessage(
                             userId: app.session.profile.id,
-                            title: draftTitle,
+                            title: "",
                             body: draftBody
                         )
                         showComposer = false
@@ -158,5 +155,23 @@ struct ChatView: View {
         }
         .preferredColorScheme(.dark)
         .presentationDetents([.medium, .large])
+    }
+
+    /// Seconds only under 1 minute; then whole minutes / hours / days (no second flicker).
+    static func relativeAge(from date: Date, to now: Date) -> String {
+        let seconds = max(0, Int(now.timeIntervalSince(date)))
+        if seconds < 60 {
+            return "\(max(seconds, 1))s"
+        }
+        let minutes = seconds / 60
+        if minutes < 60 {
+            return "\(minutes)m"
+        }
+        let hours = minutes / 60
+        if hours < 24 {
+            return "\(hours)h"
+        }
+        let days = hours / 24
+        return "\(days)d"
     }
 }
