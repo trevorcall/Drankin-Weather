@@ -13,7 +13,7 @@ struct BoardView: View {
 
     var body: some View {
         NavigationStack {
-            ZStack(alignment: .bottom) {
+            VStack(spacing: 0) {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 16) {
                         topBar
@@ -24,15 +24,33 @@ struct BoardView: View {
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
-                    .padding(.bottom, 168)
+                    .padding(.bottom, 16)
                 }
 
                 VStack(spacing: 10) {
                     personalTracker
                     ctaBar
                 }
-                .padding(.horizontal, 20)
+                .padding(.horizontal, 16)
+                .padding(.top, 10)
                 .padding(.bottom, 12)
+                .background {
+                    Rectangle()
+                        .fill(.ultraThinMaterial)
+                        .overlay {
+                            LinearGradient(
+                                colors: [Color.black.opacity(0.35), Color.black.opacity(0.72)],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        }
+                        .overlay(alignment: .top) {
+                            Rectangle()
+                                .fill(DWTheme.cyan.opacity(0.35))
+                                .frame(height: 1)
+                        }
+                        .ignoresSafeArea(edges: .bottom)
+                }
             }
             .background(DWTheme.boardBackground)
             .toolbar(.hidden, for: .navigationBar)
@@ -103,44 +121,50 @@ struct BoardView: View {
     private var personalTracker: some View {
         let yours = store.personalTotal(userId: userId)
         let share = store.attributionPercent(userId: userId)
-        return GlassCard(padding: 12) {
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(spacing: 12) {
-                    Circle()
-                        .fill(DWTheme.cyan.opacity(0.22))
-                        .frame(width: 36, height: 36)
-                        .overlay {
-                            Image(systemName: "person.fill")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(DWTheme.cyan)
-                        }
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Your week")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(DWTheme.muted)
-                        Text("\(Int(yours)) logged")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundStyle(DWTheme.ink)
-                    }
-                    Spacer()
-                    Text(String(format: "%.0f%% of crew", share))
-                        .font(.caption.weight(.bold))
-                        .foregroundStyle(DWTheme.cyan)
-                }
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("YOUR WEEK")
+                    .font(.caption2.weight(.bold))
+                    .tracking(1.2)
+                    .foregroundStyle(DWTheme.gold)
+                Spacer()
+                Text(String(format: "%.0f%% of crew", share))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(DWTheme.muted)
+            }
 
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text("\(Int(yours))")
+                    .font(.system(size: 34, weight: .bold, design: .rounded))
+                    .foregroundStyle(DWTheme.gold)
+                Text("your reps")
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(DWTheme.muted)
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
-                    ForEach(progress.prefix(4)) { item in
+                    ForEach(progress) { item in
                         let amount = personalAmount(for: item.goal)
-                        Text("\(Int(amount)) \(item.goal.unit)")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(DWTheme.ringColor(hue: item.goal.ringHue))
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.7)
-                            .frame(maxWidth: .infinity)
+                        HStack(spacing: 5) {
+                            Image(systemName: item.goal.symbolName)
+                                .font(.caption2.weight(.semibold))
+                            Text("\(Int(amount))")
+                                .font(.caption.weight(.bold).monospacedDigit())
+                        }
+                        .foregroundStyle(DWTheme.ringColor(hue: item.goal.ringHue))
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(
+                            Capsule()
+                                .strokeBorder(DWTheme.ringColor(hue: item.goal.ringHue).opacity(0.45), lineWidth: 1)
+                                .background(Capsule().fill(Color.black.opacity(0.25)))
+                        )
                     }
                 }
             }
         }
+        .padding(.horizontal, 4)
     }
 
     private func personalAmount(for goal: ChallengeGoal) -> Double {
