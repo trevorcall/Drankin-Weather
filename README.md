@@ -6,13 +6,15 @@ Native **SwiftUI** iPhone app (iOS 17+). The Simulator preview boots **straight 
 
 ## Open in Xcode (Simulator preview)
 
-1. Clone this repo on a Mac.
-2. Open `DrankinWeather.xcodeproj` in Xcode 15+.
-3. Select an **iPhone** simulator.
-4. Set your **Team** under Signing & Capabilities if Xcode asks (Personal Team is fine for Simulator).
-5. Press **Run** (⌘R).
+1. Clone: `https://github.com/trevorcall/Drankin-Weather.git`
+2. Open **`DrankinWeather.xcodeproj`** (not a random folder file).
+3. Scheme should be **DrankinWeather** → destination an **iPhone** simulator.
+4. Signing: select your **Personal Team** under the DrankinWeather target if prompted.
+5. **Product → Clean Build Folder**, then **Run** (⌘K / ⌘R).
 
 You should land on the **Board** tab: live challenge, completion rings, live pulse. Also tap **Chat**, **Profile**, **Archive**, and **Admin**.
+
+If the build fails, copy the top red error from the Issue navigator (⌘5) and send it over.
 
 ### Try in preview
 
