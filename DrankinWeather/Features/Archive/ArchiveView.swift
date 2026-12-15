@@ -5,31 +5,47 @@ struct ArchiveView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section("Past Saturdays") {
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 12) {
                     ForEach(app.store.archived) { item in
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(item.challenge.title)
-                                .font(.headline)
-                            Text("You put in \(Int(item.yourContribution)) units")
-                                .font(.subheadline)
-                                .foregroundStyle(DWTheme.muted)
-                            ForEach(item.goals) { goal in
+                        GlassCard {
+                            VStack(alignment: .leading, spacing: 10) {
                                 HStack {
-                                    Image(systemName: goal.goal.symbolName)
-                                    Text(goal.goal.name)
+                                    Text(item.challenge.title)
+                                        .font(.headline.weight(.bold))
+                                        .foregroundStyle(DWTheme.ink)
                                     Spacer()
-                                    Text(goal.isClosed ? "Closed" : "\(Int(goal.fraction * 100))%")
-                                        .foregroundStyle(goal.isClosed ? DWTheme.pine : DWTheme.muted)
+                                    Image(systemName: "chevron.right")
+                                        .font(.caption.weight(.bold))
+                                        .foregroundStyle(DWTheme.faint)
                                 }
-                                .font(.caption)
+                                Text("You put in \(Int(item.yourContribution)) units")
+                                    .font(.subheadline)
+                                    .foregroundStyle(DWTheme.muted)
+
+                                ForEach(item.goals) { goal in
+                                    HStack {
+                                        Image(systemName: goal.goal.symbolName)
+                                            .foregroundStyle(DWTheme.ringColor(hue: goal.goal.ringHue))
+                                        Text(goal.goal.name)
+                                            .foregroundStyle(DWTheme.ink)
+                                        Spacer()
+                                        Text(goal.isClosed ? "Closed" : "\(Int(goal.fraction * 100))%")
+                                            .font(.caption.weight(.semibold))
+                                            .foregroundStyle(goal.isClosed ? DWTheme.pine : DWTheme.muted)
+                                    }
+                                    .font(.subheadline)
+                                }
                             }
                         }
-                        .padding(.vertical, 4)
                     }
                 }
+                .padding(20)
             }
+            .background(DWTheme.boardBackground)
             .navigationTitle("Archive")
+            .toolbarBackground(DWTheme.bg, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
         }
     }
 }

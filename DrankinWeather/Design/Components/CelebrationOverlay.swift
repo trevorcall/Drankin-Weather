@@ -19,7 +19,7 @@ struct CelebrationOverlay: View {
             VStack(spacing: 16) {
                 Image(systemName: icon)
                     .font(.system(size: 54, weight: .bold))
-                    .foregroundStyle(DWTheme.sun)
+                    .foregroundStyle(DWTheme.gold)
                     .scaleEffect(opacity == 0 ? 0.8 : 1.0)
 
                 Text(event.title)

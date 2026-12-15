@@ -8,7 +8,7 @@ struct ChatView: View {
         NavigationStack {
             VStack(spacing: 0) {
                 ScrollViewReader { proxy in
-                    ScrollView {
+                    ScrollView(showsIndicators: false) {
                         LazyVStack(alignment: .leading, spacing: 12) {
                             ForEach(app.store.messages.sorted(by: { $0.createdAt < $1.createdAt })) { message in
                                 messageRow(message)
@@ -26,7 +26,10 @@ struct ChatView: View {
 
                 HStack(spacing: 10) {
                     TextField("Banter, meetup, nonsense…", text: $draft, axis: .vertical)
-                        .textFieldStyle(.roundedBorder)
+                        .textFieldStyle(.plain)
+                        .padding(12)
+                        .background(DWTheme.bgElevated, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .foregroundStyle(DWTheme.ink)
                         .lineLimit(1...4)
 
                     Button {
@@ -35,16 +38,19 @@ struct ChatView: View {
                     } label: {
                         Image(systemName: "paperplane.fill")
                             .foregroundStyle(.white)
-                            .padding(10)
+                            .padding(12)
                             .background(DWTheme.ember, in: Circle())
+                            .shadow(color: DWTheme.ember.opacity(0.4), radius: 10)
                     }
                     .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
                 .padding(12)
-                .background(.ultraThinMaterial)
+                .background(DWTheme.bg.opacity(0.92))
             }
             .background(DWTheme.boardBackground)
             .navigationTitle("Crew chat")
+            .toolbarBackground(DWTheme.bg, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
         }
     }
 
@@ -52,22 +58,30 @@ struct ChatView: View {
         let name = app.store.displayName(for: message.userId)
         let mine = message.userId == app.session.profile.id
 
-        return HStack {
-            if mine { Spacer(minLength: 40) }
-            VStack(alignment: mine ? .trailing : .leading, spacing: 4) {
-                Text(name)
-                    .font(.caption2.weight(.semibold))
-                    .foregroundStyle(DWTheme.muted)
-                Text(message.body)
-                    .font(.body)
-                    .foregroundStyle(DWTheme.ink)
-                    .padding(12)
-                    .background(
-                        mine ? DWTheme.sun.opacity(0.35) : Color.white.opacity(0.8),
-                        in: RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    )
+        return GlassCard(padding: 12) {
+            HStack(alignment: .top, spacing: 10) {
+                Circle()
+                    .fill(mine ? DWTheme.ember.opacity(0.35) : DWTheme.cyan.opacity(0.25))
+                    .frame(width: 36, height: 36)
+                    .overlay {
+                        Text(String(name.prefix(1)).uppercased())
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(DWTheme.ink)
+                    }
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack {
+                        Text(name)
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(DWTheme.ink)
+                        Text(message.createdAt, style: .time)
+                            .font(.caption2)
+                            .foregroundStyle(DWTheme.faint)
+                    }
+                    Text(message.body)
+                        .font(.body)
+                        .foregroundStyle(DWTheme.ink)
+                }
             }
-            if !mine { Spacer(minLength: 40) }
         }
     }
 }

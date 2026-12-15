@@ -4,157 +4,197 @@ struct BoardView: View {
     @Environment(AppModel.self) private var app
     var onLog: (ChallengeGoal) -> Void
 
+    @State private var showCategories = false
+
     private var store: MockChallengeStore { app.store }
     private var progress: [GoalProgress] { store.allProgress() }
+    private var hasAnyProgress: Bool { progress.contains { $0.currentTotal > 0 } }
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
-                    header
-                    ringGrid
-                    livePulse
+            ZStack(alignment: .bottom) {
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 20) {
+                        topBar
+                        hero
+                        metricsRow
+                        livePulse
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 8)
+                    .padding(.bottom, 100)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 32)
+
+                ctaBar
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 12)
             }
             .background(DWTheme.boardBackground)
-            .navigationTitle("Drankin Weather")
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    if store.challenge.status == .live || store.challenge.status == .locked {
-                        Button {
-                            if let first = progress.first(where: { !$0.isClosed })?.goal
-                                ?? progress.first?.goal {
-                                onLog(first)
+            .toolbar(.hidden, for: .navigationBar)
+            .sheet(isPresented: $showCategories) {
+                CategoryBreakdownView { goal in
+                    onLog(goal)
+                }
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+            }
+        }
+    }
+
+    private var topBar: some View {
+        HStack(alignment: .center) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Drankin")
+                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                    .foregroundStyle(DWTheme.ink)
+                Text(store.challenge.title)
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(DWTheme.muted)
+                    .lineLimit(1)
+            }
+            Spacer()
+            VStack(alignment: .trailing, spacing: 6) {
+                StatusChip(status: store.challenge.status)
+                Text("\(store.optInCount) opted in")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(DWTheme.faint)
+            }
+        }
+    }
+
+    private var hero: some View {
+        Button {
+            showCategories = true
+        } label: {
+            VStack(spacing: 14) {
+                HeroCrewRing(progressList: progress)
+                HStack(spacing: 6) {
+                    Text("View categories")
+                        .font(.subheadline.weight(.semibold))
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                }
+                .foregroundStyle(DWTheme.cyan)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var metricsRow: some View {
+        GlassCard(padding: 14) {
+            HStack(spacing: 0) {
+                if !hasAnyProgress {
+                    MetricPill(label: "Crew", value: "\(store.optInCount)", accent: DWTheme.cyan)
+                    MetricPill(label: "Targets", value: "Locked", accent: DWTheme.gold)
+                    MetricPill(label: "Logged", value: "0", accent: DWTheme.muted)
+                } else {
+                    MetricPill(
+                        label: "Closed",
+                        value: "\(progress.filter(\.isClosed).count)/\(progress.count)",
+                        accent: DWTheme.pine
+                    )
+                    MetricPill(
+                        label: "Closest",
+                        value: closestLeftLabel,
+                        accent: DWTheme.gold
+                    )
+                    MetricPill(
+                        label: "You",
+                        value: String(format: "%.0f%%", store.attributionPercent(userId: app.session.profile.id)),
+                        accent: DWTheme.cyan
+                    )
+                }
+            }
+        }
+    }
+
+    private var closestLeftLabel: String {
+        let open = progress.filter { !$0.isClosed }.sorted { $0.remaining < $1.remaining }
+        guard let first = open.first else { return "—" }
+        return "\(Int(first.remaining))"
+    }
+
+    private var livePulse: some View {
+        GlassCard {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Live pulse")
+                    .font(.headline.weight(.bold))
+                    .foregroundStyle(DWTheme.ink)
+
+                ForEach(store.recentFeed(limit: 5), id: \.0.id) { entry, name, goal in
+                    HStack(spacing: 12) {
+                        Circle()
+                            .fill(DWTheme.ringColor(hue: goal.ringHue).opacity(0.22))
+                            .frame(width: 36, height: 36)
+                            .overlay {
+                                Image(systemName: goal.symbolName)
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(DWTheme.ringColor(hue: goal.ringHue))
                             }
-                        } label: {
-                            Image(systemName: "plus.circle.fill")
-                                .font(.title3)
-                                .foregroundStyle(DWTheme.ember)
+
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(name) +\(format(entry.amount)) \(goal.unit)")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(DWTheme.ink)
+                            Text(goal.name)
+                                .font(.caption)
+                                .foregroundStyle(DWTheme.muted)
                         }
-                        .accessibilityLabel("Log contribution")
+                        Spacer()
+                        Text(entry.createdAt, style: .time)
+                            .font(.caption2)
+                            .foregroundStyle(DWTheme.faint)
                     }
                 }
             }
         }
     }
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(spacing: 10) {
-                StatusChip(status: store.challenge.status)
-                Text("\(store.optInCount) opted in")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(DWTheme.muted)
-            }
-
-            Text(store.challenge.title)
-                .font(.system(.title, design: .rounded).weight(.bold))
-                .foregroundStyle(DWTheme.ink)
-
-            Text(headerSubtitle)
-                .font(.subheadline)
-                .foregroundStyle(DWTheme.muted)
-
+    private var ctaBar: some View {
+        Group {
             if store.challenge.status == .recruiting && !store.isOptedIn(userId: app.session.profile.id) {
                 Button {
                     Task { await app.notifications.requestPermissionIfNeeded() }
                     store.optIn(userId: app.session.profile.id)
                     app.showBanner("You’re in. Totals just scaled.")
                 } label: {
-                    Text("Opt in this week")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
+                    labelPill("Opt in this week")
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(DWTheme.ember)
-            }
-        }
-        .padding(18)
-        .background(DWTheme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.7), lineWidth: 1)
-        )
-    }
-
-    private var headerSubtitle: String {
-        switch store.challenge.status {
-        case .recruiting:
-            return "Targets scale with opt-ins. Lock hits Friday night."
-        case .locked:
-            return "Numbers are frozen. Saturday: close every ring."
-        case .live:
-            return "Log what you did. Rings update for the whole crew."
-        case .complete:
-            return "Board cleared. Archive it and flex the stats."
-        case .draft:
-            return "Admin is still cooking this week’s menu."
-        }
-    }
-
-    private var ringGrid: some View {
-        let columns = [GridItem(.flexible()), GridItem(.flexible())]
-        return LazyVGrid(columns: columns, spacing: 22) {
-            ForEach(progress) { item in
+            } else if store.challenge.status == .live || store.challenge.status == .locked {
                 Button {
-                    guard canLog(item.goal) else { return }
-                    onLog(item.goal)
+                    showCategories = true
                 } label: {
-                    CompletionRing(progress: item)
-                        .padding(.vertical, 8)
+                    labelPill("Log what you did")
                 }
-                .buttonStyle(.plain)
-                .disabled(!canLog(item.goal))
             }
         }
     }
 
-    private var livePulse: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Live pulse")
-                .font(.title3.weight(.bold))
-                .foregroundStyle(DWTheme.ink)
-
-            ForEach(store.recentFeed(), id: \.0.id) { entry, name, goal in
-                HStack(spacing: 12) {
-                    Circle()
-                        .fill(DWTheme.ringColor(hue: goal.ringHue).opacity(0.25))
-                        .frame(width: 36, height: 36)
-                        .overlay {
-                            Image(systemName: goal.symbolName)
-                                .font(.footnote.weight(.semibold))
-                                .foregroundStyle(DWTheme.ringColor(hue: goal.ringHue))
-                        }
-
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("\(name) +\(format(entry.amount)) \(goal.unit)")
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(DWTheme.ink)
-                        Text(goal.name)
-                            .font(.caption)
-                            .foregroundStyle(DWTheme.muted)
-                    }
-                    Spacer()
-                    Text(entry.createdAt, style: .time)
-                        .font(.caption2)
-                        .foregroundStyle(DWTheme.muted)
-                }
-                .padding(.vertical, 4)
-            }
+    private func labelPill(_ title: String) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "play.fill")
+                .font(.caption.weight(.bold))
+            Text(title)
+                .font(.headline.weight(.semibold))
+            Image(systemName: "chevron.right")
+                .font(.caption.weight(.bold))
         }
-        .padding(18)
-        .background(DWTheme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-    }
-
-    private func canLog(_ goal: ChallengeGoal) -> Bool {
-        guard store.challenge.status == .live else { return false }
-        guard store.isOptedIn(userId: app.session.profile.id) else { return false }
-        if goal.requiresAge21 && !app.session.profile.canLogAlcohol { return false }
-        return true
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+        .background {
+            Capsule()
+                .fill(
+                    LinearGradient(
+                        colors: [DWTheme.ember, DWTheme.ember.opacity(0.75)],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                )
+                .shadow(color: DWTheme.ember.opacity(0.45), radius: 18, y: 6)
+        }
     }
 
     private func format(_ value: Double) -> String {

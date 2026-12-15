@@ -27,8 +27,12 @@ struct LogContributionSheet: View {
                         .foregroundStyle(DWTheme.ember)
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(DWTheme.bg)
             .navigationTitle("Add \(goal.name)")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(DWTheme.bgElevated, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }

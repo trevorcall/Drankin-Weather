@@ -37,7 +37,10 @@ struct RootView: View {
                         .tag(AppTab.admin)
                 }
             }
-            .tint(DWTheme.accent)
+            .tint(DWTheme.ember)
+            .toolbarBackground(DWTheme.bgElevated.opacity(0.94), for: .tabBar)
+            .toolbarBackground(.visible, for: .tabBar)
+            .toolbarColorScheme(.dark, for: .tabBar)
 
             if let banner = app.banner {
                 VStack {
@@ -60,10 +63,10 @@ struct RootView: View {
         .sheet(isPresented: $showLogSheet) {
             if let goal = logGoal {
                 LogContributionSheet(goal: goal)
+                    .preferredColorScheme(.dark)
             }
         }
         .task {
-            // Preview boots on Board; still honor Fri-night auto-lock if status is recruiting.
             LockScheduleService(timezoneIdentifier: app.store.challenge.timezone)
                 .evaluate(store: app.store, notifications: app.notifications) { text in
                     app.showBanner(text)
@@ -81,8 +84,9 @@ private struct InAppBanner: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(DWTheme.ink.opacity(0.92), in: Capsule())
+            .background(DWTheme.bgElevated.opacity(0.95), in: Capsule())
+            .overlay(Capsule().strokeBorder(DWTheme.glassStroke, lineWidth: 1))
             .padding(.horizontal, 20)
-            .shadow(color: .black.opacity(0.15), radius: 12, y: 6)
+            .shadow(color: .black.opacity(0.35), radius: 12, y: 6)
     }
 }

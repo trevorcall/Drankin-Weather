@@ -8,7 +8,7 @@ struct DrankinWeatherApp: App {
         WindowGroup {
             RootView()
                 .environment(appModel)
-                .preferredColorScheme(.light)
+                .preferredColorScheme(.dark)
         }
     }
 }

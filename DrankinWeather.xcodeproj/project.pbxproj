@@ -27,6 +27,9 @@
 		9F6957FFCA864694B3A5DEE3 /* SupabaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FA711BC64364D1B92301F92 /* SupabaseClient.swift */; };
 		E626D38E51C849E487DEF0EF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F3FEFF4ADB634B748ECDC16A /* Assets.xcassets */; };
 		C330601F9B6C49038C87B3FB /* LockScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D23BB2901A194FF282901F0A /* LockScheduleService.swift */; };
+		F79EBC84DB9540E8A127FF13 /* HeroCrewRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28EBC571A1A4EDBBB7583E7 /* HeroCrewRing.swift */; };
+		C060740BAA0E4100A53E0C6B /* CategoryRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */; };
+		37CBA1771505432B8BD628DA /* CategoryBreakdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3E62F82F3A4AEBBC86D12D /* CategoryBreakdownView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +55,9 @@
 		697E96DA506446D3AF17A825 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		88C4E8EFED21481B9A8844F9 /* DrankinWeather.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DrankinWeather.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D23BB2901A194FF282901F0A /* LockScheduleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScheduleService.swift; sourceTree = "<group>"; };
+		F28EBC571A1A4EDBBB7583E7 /* HeroCrewRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeroCrewRing.swift; sourceTree = "<group>"; };
+		9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryRing.swift; sourceTree = "<group>"; };
+		5C3E62F82F3A4AEBBC86D12D /* CategoryBreakdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryBreakdownView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -158,6 +164,8 @@
 		B5C18084784C43CCAAF54D62 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */,
+				F28EBC571A1A4EDBBB7583E7 /* HeroCrewRing.swift */,
 				7BC78C6A65624098B7289162 /* CelebrationOverlay.swift */,
 				740CF07BCA8E4A18B092051E /* CompletionRing.swift */,
 			);
@@ -183,6 +191,7 @@
 		8E453A9E1A614D1B85138EC7 /* Board */ = {
 			isa = PBXGroup;
 			children = (
+				5C3E62F82F3A4AEBBC86D12D /* CategoryBreakdownView.swift */,
 				DC6D79263FE048469D5242A3 /* BoardView.swift */,
 				FE53AD0E2C314C59882F2396 /* LogContributionSheet.swift */,
 			);
@@ -293,6 +302,9 @@
 				C2F5E6300E4E42B585DEC8F7 /* SessionStore.swift in Sources */,
 				9F6957FFCA864694B3A5DEE3 /* SupabaseClient.swift in Sources */,
 				C330601F9B6C49038C87B3FB /* LockScheduleService.swift in Sources */,
+				37CBA1771505432B8BD628DA /* CategoryBreakdownView.swift in Sources */,
+				C060740BAA0E4100A53E0C6B /* CategoryRing.swift in Sources */,
+				F79EBC84DB9540E8A127FF13 /* HeroCrewRing.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
