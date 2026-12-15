@@ -21,6 +21,7 @@ struct ChatView: View {
                 VStack(spacing: 0) {
                     LivePulseCard()
                         .padding(.horizontal, 16)
+                        .padding(.top, 8)
                         .padding(.bottom, 8)
 
                     TimelineView(.periodic(from: .now, by: timelineCadence)) { context in
@@ -50,10 +51,11 @@ struct ChatView: View {
                 .padding(.trailing, 20)
                 .padding(.bottom, 18)
             }
-            .background(DWTheme.bg.ignoresSafeArea())
+            .background(DWTheme.bg)
             .navigationTitle("Community")
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(DWTheme.bg, for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .sheet(isPresented: $showComposer) {
                 composerSheet
