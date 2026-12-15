@@ -18,15 +18,21 @@ struct ChatView: View {
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottomTrailing) {
-                TimelineView(.periodic(from: .now, by: timelineCadence)) { context in
-                    ScrollView(showsIndicators: false) {
-                        LazyVStack(alignment: .leading, spacing: 0) {
-                            ForEach(posts) { message in
-                                discussionPost(message, now: context.date)
-                                Divider().overlay(DWTheme.glassStroke)
+                VStack(spacing: 0) {
+                    LivePulseCard()
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 8)
+
+                    TimelineView(.periodic(from: .now, by: timelineCadence)) { context in
+                        ScrollView(showsIndicators: false) {
+                            LazyVStack(alignment: .leading, spacing: 0) {
+                                ForEach(posts) { message in
+                                    discussionPost(message, now: context.date)
+                                    Divider().overlay(DWTheme.glassStroke)
+                                }
                             }
+                            .padding(.bottom, 96)
                         }
-                        .padding(.bottom, 96)
                     }
                 }
 

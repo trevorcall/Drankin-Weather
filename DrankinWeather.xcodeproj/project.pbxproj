@@ -31,6 +31,8 @@
 		C060740BAA0E4100A53E0C6B /* CategoryRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */; };
 		37CBA1771505432B8BD628DA /* CategoryBreakdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C3E62F82F3A4AEBBC86D12D /* CategoryBreakdownView.swift */; };
 		C11EFF74854349B5A43F5A49 /* ArchiveDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D25BA70B699C47588CDF485F /* ArchiveDetailView.swift */; };
+		C8ACC0B75F604320BE8BF5B6 /* CategoryProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9AFCF5C01744CDA17C938E /* CategoryProgressBar.swift */; };
+		B98609C86B2845A6A6B42A95 /* LivePulseCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36976825970244F4A724C72B /* LivePulseCard.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -60,6 +62,8 @@
 		9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryRing.swift; sourceTree = "<group>"; };
 		5C3E62F82F3A4AEBBC86D12D /* CategoryBreakdownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryBreakdownView.swift; sourceTree = "<group>"; };
 		D25BA70B699C47588CDF485F /* ArchiveDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveDetailView.swift; sourceTree = "<group>"; };
+		3A9AFCF5C01744CDA17C938E /* CategoryProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryProgressBar.swift; sourceTree = "<group>"; };
+		36976825970244F4A724C72B /* LivePulseCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePulseCard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -166,6 +170,8 @@
 		B5C18084784C43CCAAF54D62 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				36976825970244F4A724C72B /* LivePulseCard.swift */,
+				3A9AFCF5C01744CDA17C938E /* CategoryProgressBar.swift */,
 				9E5AF28BBADC4F41B127C0ED /* CategoryRing.swift */,
 				F28EBC571A1A4EDBBB7583E7 /* HeroCrewRing.swift */,
 				7BC78C6A65624098B7289162 /* CelebrationOverlay.swift */,
@@ -305,6 +311,8 @@
 				C2F5E6300E4E42B585DEC8F7 /* SessionStore.swift in Sources */,
 				9F6957FFCA864694B3A5DEE3 /* SupabaseClient.swift in Sources */,
 				C330601F9B6C49038C87B3FB /* LockScheduleService.swift in Sources */,
+				B98609C86B2845A6A6B42A95 /* LivePulseCard.swift in Sources */,
+				C8ACC0B75F604320BE8BF5B6 /* CategoryProgressBar.swift in Sources */,
 				C11EFF74854349B5A43F5A49 /* ArchiveDetailView.swift in Sources */,
 				37CBA1771505432B8BD628DA /* CategoryBreakdownView.swift in Sources */,
 				C060740BAA0E4100A53E0C6B /* CategoryRing.swift in Sources */,
